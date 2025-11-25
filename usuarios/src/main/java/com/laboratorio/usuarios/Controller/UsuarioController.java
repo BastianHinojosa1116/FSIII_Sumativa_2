@@ -3,6 +3,9 @@ package com.laboratorio.usuarios.controller;
 import com.laboratorio.usuarios.model.Usuario;
 import com.laboratorio.usuarios.repository.UsuarioRepository;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+
 
 import java.util.List;
 
@@ -53,4 +56,13 @@ public class UsuarioController {
     public void eliminarUsuario(@PathVariable Long id) {
         usuarioRepository.deleteById(id);
     }
+
+    @PostMapping("/login")
+    public ResponseEntity<Usuario> login(@RequestBody Usuario credenciales) {
+    return usuarioRepository.findByCorreoAndPassword(
+            credenciales.getCorreo(),
+            credenciales.getPassword()
+    ).map(usuario -> ResponseEntity.ok(usuario))
+     .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+}
 }

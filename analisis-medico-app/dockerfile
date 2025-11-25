@@ -1,0 +1,21 @@
+# ============================
+# Etapa de build de Angular
+# ============================
+FROM node:18 AS build
+WORKDIR /app
+
+# Instalar dependencias
+COPY package*.json ./
+RUN npm install
+
+# Copiar el código fuente y compilar
+COPY . .
+RUN npm run build --prod
+
+# ============================
+# Etapa de servidor con Nginx
+# ============================
+FROM nginx:alpine
+COPY dist/analisis-medico-app /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80

@@ -1,0 +1,48 @@
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+  <div class="row w-100">
+    <div class="col-md-4 offset-md-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h4 class="card-title text-center mb-4">Ingreso al Sistema</h4>
+
+          <!-- Formulario de login -->
+          <form (ngSubmit)="login()" *ngIf="!autenticado">
+            <div class="mb-3">
+              <label for="correo" class="form-label">Correo institucional</label>
+              <input type="email" [(ngModel)]="correo" name="correo" id="correo" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <input type="password" [(ngModel)]="password" name="password" id="password" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mb-3">Ingresar</button>
+
+            <div class="d-flex justify-content-between">
+              <a href="#" class="text-decoration-none">Registrarme</a>
+              <a href="#" class="text-decoration-none">¿Olvidaste tu contraseña?</a>
+            </div>
+          </form>
+
+          <!-- Vista cuando el usuario está autenticado -->
+          <div *ngIf="autenticado" class="text-center">
+            <h5 class="text-success">Bienvenido, {{ usuarioSeleccionado.nombre }}</h5>
+            <p class="text-muted">Rol: {{ usuarioSeleccionado.rol }}</p>
+
+            <!-- Botón solo visible si el rol es ADMIN -->
+            <button *ngIf="usuarioSeleccionado.rol?.toUpperCase() === 'ADMIN'" class="btn btn-warning mt-3"
+              routerLink="/mantenedor-usuarios">
+              Mantenedor de Usuarios
+            </button>
+
+
+            <button class="btn btn-outline-secondary mt-3" (click)="cerrarSesion()">
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

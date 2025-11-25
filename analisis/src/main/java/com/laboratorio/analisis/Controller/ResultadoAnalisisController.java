@@ -52,4 +52,5 @@ public class ResultadoAnalisisController {
     public void eliminarResultado(@PathVariable Long id) {
         analisisRepository.deleteById(id);
     }
+    
 }

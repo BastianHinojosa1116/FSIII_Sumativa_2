@@ -1,0 +1,40 @@
+<div class="container mt-5">
+  <!-- Botones arriba a la derecha -->
+  <div class="d-flex justify-content-end mb-3">
+    <!-- Botón solo visible si el rol es ADMIN -->
+    <button *ngIf="rolUsuario === 'ADMIN'"
+            routerLink="/mantenedor-usuarios"
+            class="btn btn-warning me-2">
+      Mantenedor de Usuarios
+    </button>
+
+    <!-- Botón de cerrar sesión -->
+    <button class="btn btn-outline-secondary" (click)="cerrarSesion()">
+      Cerrar sesión
+    </button>
+  </div>
+
+  <div class="row justify-content-center">
+    <!-- Card Ingresar Análisis -->
+    <div class="col-sm-12 col-md-4 mb-4">
+      <div class="card text-center shadow">
+        <div class="card-body">
+          <h5 class="card-title">Ingresar Análisis</h5>
+          <p class="card-text">Registrar un nuevo resultado de análisis.</p>
+          <a routerLink="/ingresar-analisis" class="btn btn-primary">Ir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Ver Análisis -->
+    <div class="col-sm-12 col-md-4 mb-4">
+      <div class="card text-center shadow">
+        <div class="card-body">
+          <h5 class="card-title">Ver Análisis</h5>
+          <p class="card-text">Consultar los resultados ya registrados.</p>
+          <a routerLink="/ver-analisis" class="btn btn-success">Ir</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

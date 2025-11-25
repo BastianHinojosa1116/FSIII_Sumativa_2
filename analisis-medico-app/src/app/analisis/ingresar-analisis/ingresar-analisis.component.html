@@ -1,0 +1,85 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">Ingresar Nuevo Análisis</h3>
+
+                    <form (ngSubmit)="guardar()" #formAnalisis="ngForm">
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label class="form-label d-block mb-2">Tipo de Análisis</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="tipoAnalisis"
+                                        [(ngModel)]="nuevoResultado.tipoAnalisis" value="Sangre" required>
+                                    <label class="form-check-label">Sangre</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="tipoAnalisis"
+                                        [(ngModel)]="nuevoResultado.tipoAnalisis" value="Orina">
+                                    <label class="form-check-label">Orina</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="tipoAnalisis"
+                                        [(ngModel)]="nuevoResultado.tipoAnalisis" value="Otro">
+                                    <label class="form-check-label">Otro</label>
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label d-block mb-2">Resultado</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="resultado"
+                                        [(ngModel)]="nuevoResultado.resultado" value="Normal" required>
+                                    <label class="form-check-label">Normal</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="resultado"
+                                        [(ngModel)]="nuevoResultado.resultado" value="Positivo">
+                                    <label class="form-check-label">Positivo</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="resultado"
+                                        [(ngModel)]="nuevoResultado.resultado" value="Negativo">
+                                    <label class="form-check-label">Negativo</label>
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label d-block mb-2">Unidad</label>
+                                <div class="input-group mb-2">
+                                    <input type="number" class="form-control" [(ngModel)]="valorUnidad"
+                                        name="valorUnidad" placeholder="Ingrese valor numérico">
+                                    <span class="input-group-text">{{ unidadSeleccionada }}</span>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="unidadSeleccionada"
+                                        [(ngModel)]="unidadSeleccionada" value="mg/dL" checked>
+                                    <label class="form-check-label">mg/dL (principal)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="unidadSeleccionada"
+                                        [(ngModel)]="unidadSeleccionada" value="mmol/L">
+                                    <label class="form-check-label">mmol/L</label>
+                                </div>
+                            </div>
+
+                            <!-- Observaciones -->
+                            <div class="col-12 mb-3">
+                                <label for="observaciones" class="form-label">Observaciones</label>
+                                <textarea id="observaciones" [(ngModel)]="nuevoResultado.observaciones"
+                                    name="observaciones" class="form-control"></textarea>
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-success me-2">Guardar</button>
+                                <button type="button" class="btn btn-secondary" (click)="volverHome()">Volver al
+                                    Home</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

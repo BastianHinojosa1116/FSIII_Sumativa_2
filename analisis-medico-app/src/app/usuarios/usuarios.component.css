@@ -1,0 +1,35 @@
+/* Centrado vertical completo */
+.container {
+  min-height: 100vh;
+}
+
+/* Card con bordes suaves y sombra ligera */
+.card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+/* Botón de ingreso */
+button[type="submit"] {
+  font-weight: 500;
+}
+
+/* Enlaces institucionales */
+a {
+  font-size: 0.9rem;
+  color: #0d6efd;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Mensaje de bienvenida */
+h5.text-success {
+  font-weight: 600;
+}
+
+/* Espaciado entre secciones */
+.mt-5 {
+  margin-top: 3rem !important;
+}
